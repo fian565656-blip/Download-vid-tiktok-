@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>TikTok Downloader Pro</title>
+<style>
+body {
+  background: #0f0f0f;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 30px;
+}
+.container {
+  max-width: 400px;
+  margin: auto;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 10px;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #00ffcc;
+  cursor: pointer;
+  font-weight: bold;
+}
+.card {
+  margin-top: 20px;
+  padding: 15px;
+  background: #1a1a1a;
+  border-radius: 15px;
+}
+a.btn {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  background: #00ffcc;
+  color: black;
+  border-radius: 10px;
+  text-decoration: none;
+}
+img {
+  width: 100%;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📥 TikTok Downloader Pro</h2>
+
+  <input type="text" id="url" placeholder="Paste link TikTok">
+  <button onclick="getVideo()">Download</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+async function getVideo() {
+  const url = document.getElementById("url").value
+  const resDiv = document.getElementById("result")
+
+  resDiv.innerHTML = "⏳ Loading..."
+
+  try {
+    let res = await fetch(`https://api.tiklydown.eu.org/api/download?url=${url}`)
+    let data = await res.json()
+
+    if (!data.video) {
+      resDiv.innerHTML = "❌ Gagal ambil video"
+      return
+    }
+
+    resDiv.innerHTML = `
+      <div class="card">
+        <img src="${data.cover}" />
+        <p>${data.title || "Video TikTok"}</p>
+
+        <a class="btn" href="${data.video}" target="_blank">⬇️ No Watermark</a>
+        <a class="btn" href="${data.video_with_watermark}" target="_blank">🎥 With Watermark</a>
+        <a class="btn" href="${data.music}" target="_blank">🎵 MP3</a>
+      </div>
+    `
+  } catch (err) {
+    resDiv.innerHTML = "⚠️ Error server"
+  }
+}
+</script>
+
+</body>
+</html>
